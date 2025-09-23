@@ -1,6 +1,6 @@
 # PowerShell Security Logs Analyzer
 
-![Result](Result.png)
+![Result](Results.png)
 
 ##  Overview  
 This script processes a Windows Security Event Logs CSV file to quickly identify **successful** and **failed** audit events. It iterates through the CSV, counts audit outcomes, and highlights the most common Event IDs for deeper investigation.  
