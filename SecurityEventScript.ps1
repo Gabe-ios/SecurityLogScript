@@ -28,7 +28,7 @@ foreach($event in $ImportCSV) {
 
 }  
 
-Filters for entrytype
+#Filters for desired Entry type, then groups by EventID, then by frequency, then selects top choice
 $commonSuccessID = $ImportCSV |
     Where-Object {$_.EntryType -eq "SuccessAudit"} |
     Group-Object -Property EventID |
@@ -36,12 +36,12 @@ $commonSuccessID = $ImportCSV |
     Select-Object -First 1
 
 
-$commonFailID
+$commonFailID = $ImportCSV |
     Where-Object {$_.EntryType -eq "FailureAudit"} |
     Group-Object -Property EventID |
     Sort-Object Count -Descending |
     Select-Object -First 1
 
-
-Write-Output "Number of Audit Failures : $auditFailure of $entryCounter entries | Most Common Event ID: $($commonFailID.Count) "
-Write-Output "Number of Audit Successes: $auditSuccess of $entryCounter entries | Most Common Event ID: $($commonSuccessID.Count)"
+#Displays desired outcome
+Write-Output "Number of Audit Failures : $auditFailure of $entryCounter entries | Most Common Event ID: $($commonFailID.Name) "
+Write-Output "Number of Audit Successes: $auditSuccess of $entryCounter entries | Most Common Event ID: $($commonSuccessID.Name)"
