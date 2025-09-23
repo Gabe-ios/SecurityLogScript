@@ -20,5 +20,3 @@ This script processes a Windows Security Event Logs CSV file to quickly identify
 2. Save the script (e.g., `Analyze-SecurityLogs.ps1`) to your desired folder.  
 3. Open PowerShell and navigate to the script’s directory.  
 4. Run the script:  
-   ```powershell
-   .\Analyze-SecurityLogs.ps1 -Path "C:\Path\To\SecurityEventLogs.csv"
